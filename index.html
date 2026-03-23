@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Countdown</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a0026, #4b006e, #ff4da6);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    transition: 1s;
+}
+
+.container {
+    animation: fadeIn 2s ease-in-out;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+#countdown {
+    font-size: 70px;
+    font-weight: bold;
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: white;
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(-10vh) rotate(0deg); }
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.birthday-message {
+    font-size: 45px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.love-text {
+    font-size: 22px;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="countdownPage">
+    <h1>Waiting for the Most Important Day of My Life ❤️</h1>
+    <div id="countdown">Loading...</div>
+    <div class="message">
+        Time left for a special moment of my life 💖
+    </div>
+</div>
+
+<div class="container hidden" id="birthdayPage">
+    <div class="birthday-message">Happy Birthday My Love ❤️🎉</div>
+    <div class="love-text">
+        You are the most special person in my life.  
+        I'm so lucky to have you. 💕
+        <h3>Love you Sonai ❤️</h3>
+    </div>
+</div>
+
+<audio id="music" src="https://www.bensound.com/bensound-music/bensound-love.mp3"></audio>
+
+<script>
+
+// Birthday time
+const birthday = new Date("March 24, 2026 00:00:00").getTime();
+
+const countdownFunction = setInterval(function () {
+
+    const now = new Date().getTime();
+    const distance = birthday - now;
+
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+        String(hours).padStart(2,'0') + " : " +
+        String(minutes).padStart(2,'0') + " : " +
+        String(seconds).padStart(2,'0');
+
+    if (distance < 0) {
+        clearInterval(countdownFunction);
+        startBirthday();
+    }
+
+}, 1000);
+
+
+// floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 600);
+
+
+// birthday surprise
+function startBirthday() {
+
+    document.getElementById("countdownPage").classList.add("hidden");
+    document.getElementById("birthdayPage").classList.remove("hidden");
+
+    document.body.style.background = "linear-gradient(135deg, #ff0080, #ff8c00)";
+
+    document.getElementById("music").play();
+
+    startConfetti();
+}
+
+
+// confetti animation
+function startConfetti() {
+    setInterval(() => {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+    }, 100);
+}
+
+</script>
+
+</body>
+</html>
